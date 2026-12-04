@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="todo-style">
+        <input type="text" id="todo-input" class="search" placeholder="Enter todo...">
+        <button id="submit-style">submit</button>
+        <ul id="todo-list"></ul>
+    </div>
+
+
+    <script>
+  const input = document.getElementById("todo-input");
+  const button = document.getElementById("submit-style");
+  const list = document.getElementById("todo-list");
+  const API = "http://localhost:5001/todos";
+
+  // Show all todos
+  async function loadTodos() {
+    const response = await fetch(API);
+    const todos = await response.json();
+
+    list.innerHTML = "";
+    for (const todo of todos) {
+      list.innerHTML += `
+        <li>
+          ${todo.title} - ${todo.created_at}
+          <button id="edit-btn"  onclick="editTodo(${todo.id})">Edit</button>
+          <button id= "delete-btn" onclick="deleteTodo(${todo.id})">Delete</button>
+        </li>`;
+    }
+  }
+
+  // Delete a todo
+  async function deleteTodo(id) {
+    await fetch(API + "/" + id, { method: "DELETE" });
+    loadTodos();
+  }
+
+  // Edit a todo
+  async function editTodo(id) {
+    const newTitle = prompt("New title:");
+    if (!newTitle) return;
+
+    await fetch(API + "/" + id, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: newTitle, description: "", is_done: 0 })
+    });
+    loadTodos();
+  }
+
+  // Add a todo
+  button.addEventListener("click", async () => {
+    if (input.value === "") return;
+
+    await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: input.value, description: "" })
+    });
+
+    input.value = "";
+    loadTodos();
+  });
+
+  loadTodos();
+</script>
+    
+</body>
+</html>
