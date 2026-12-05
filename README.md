@@ -799,3 +799,6 @@ DELETE → DELETE → Delete
 ---
 
 ⭐ *Built while learning backend development — Node.js + Express + MySQL.*
+
+<img width="752" height="732" alt="image" src="https://github.com/user-attachments/assets/7b9f1075-7f9f-4aa3-9e88-424b87c9e72b" />
+
